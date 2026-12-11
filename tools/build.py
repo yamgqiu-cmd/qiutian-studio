@@ -184,7 +184,8 @@ def build_html():
       <p class="intro">{escape(DATA["intro"])}</p><div class="actions">
       <a class="button" href="{WORKBENCH_DEMO}">免上传看分镜案例 →</a>
       <a class="text-link" href="#works">看代表作 ↓</a>
-      <a class="text-link" href="./skills.html">取用开源技能 →</a></div></div></section>'''
+      <a class="text-link" href="./skills.html">取用开源技能 →</a></div>
+      <p class="intro">工作联系 · <a href="mailto:{escape(DATA['contact_email'], quote=True)}">{escape(DATA['contact_email'])}</a></p></div></section>'''
     highlights = f'''<dl class="highlights" aria-label="作品与荣誉">
       <div><dt>两部代表作累计播放</dt><dd>{escape(DATA["work_total"])}</dd></div>
       <div><dt>MIT 开源技能</dt><dd>{len(DATA["editions"])} 份</dd></div>
@@ -253,6 +254,7 @@ def build_markdown():
     write("SKILLS.md", "\n\n".join(sk))
     readme = [f'# {AUTHOR}', f'[![{AUTHOR} 的银杏与场记板插画封面](site/cover.jpg)]({DATA["homepage"]})',
               f'**{DATA["role"]}**。{DATA["intro"]}',
+              f'工作联系 · [{DATA["contact_email"]}](mailto:{DATA["contact_email"]})',
               f'[免上传看《这颗算试吃》分镜案例]({WORKBENCH_DEMO}) · 三段原文、六个镜头、两处修订。可以逐镜展开英文提示词，下载当次输入与输出。',
               "华中科技大学动力工程及工程热物理硕士研究生。参与设计「一人剧组」，随团队获 2026 年飞书 AI 先锋未来人才大赛全国总决赛金奖、最佳人气奖、真实落地奖。",
               f'[作品集主页]({DATA["homepage"]}) · [个人成绩](ACHIEVEMENTS.md) · [技能目录与使用方法](SKILLS.md)',
